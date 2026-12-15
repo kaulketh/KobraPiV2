@@ -263,6 +263,7 @@ def on_message(msg):
             state_update(cid)
         elif text in POWER_ON_CMD:
             power_on(cid)
+            state_update(cid)
         elif text in POWER_OFF_CMD:
             power_off(cid)
         else:
