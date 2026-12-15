@@ -266,6 +266,7 @@ def on_message(msg):
             state_update(cid)
         elif text in POWER_OFF_CMD:
             power_off(cid)
+            state_update(cid)
         else:
             kobra_bot.sendMessage(cid, emoticon_rolling_eyes)
     else:
