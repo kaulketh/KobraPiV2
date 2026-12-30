@@ -66,9 +66,11 @@ global cams_powered
 
 
 def __service_keyboard():
+    global srvcs
     status_text = "*systemd services*\n"
     btns = []
     log = ""
+
     for s in srvcs:
         state = services.get_service_info(s)['status']
         # "active", "inactive", "failed", etc.
@@ -78,13 +80,15 @@ def __service_keyboard():
             icon = icon_off
         else:
             icon = icon_failed
+
         text = f"{icon} {s}"
         log += f"{s}={state}\n"
         btns.append(InlineKeyboardButton(text=f"{text}",
                                          callback_data=f"service:{s}"))
-    mrkup = InlineKeyboardMarkup(
-        inline_keyboard=[btns[:2], btns[2:4], btns[4:]])
+
+    mrkup = InlineKeyboardMarkup(inline_keyboard=[[btn] for btn in btns])
     sys.stdout.write(log)
+
     return status_text, mrkup
 
 
@@ -259,8 +263,10 @@ def on_message(msg):
             state_update(cid)
         elif text in POWER_ON_CMD:
             power_on(cid)
+            state_update(cid)
         elif text in POWER_OFF_CMD:
             power_off(cid)
+            state_update(cid)
         else:
             kobra_bot.sendMessage(cid, emoticon_rolling_eyes)
     else:
